@@ -1,18 +1,13 @@
 import express from "express";
 import dotenv from "dotenv";
 import cors from "cors";
-import connectDB from "./config/connectDB.js"
+import connectDB from "./config/connectDB.js";
 
 import HoldingsModel from "./Models/HoldingsModel.js";
 import PositionsModel from "./Models/PositionsModel.js";
 import OrderModel from "./Models/OrdersModel.js";
 
 import authRoutes from "./Routes/authRoutes.js";
-
-
-import marketRoutes from "./Routes/marketRoutes.js";
-
-
 
 
 dotenv.config();
@@ -32,8 +27,6 @@ connectDB();
 app.use("/api/auth", authRoutes);
 
 
-app.use("/api/market", marketRoutes);
-
 // Holdings
 app.get("/allHoldings", async (req, res) => {
   const allHoldings = await HoldingsModel.find({});
@@ -45,9 +38,6 @@ app.get("/allPositions", async (req, res) => {
   const allPositions = await PositionsModel.find({});
   res.json(allPositions);
 });
-
-
-
 
 // Orders
 app.post("/newOrder", async (req, res) => {
